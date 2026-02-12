@@ -23,7 +23,7 @@ else
     List<string> GameAppearance = [];
     List<int> YearAppearance = [];
 
-        // to populate the lists with data, read from the data file
+    // to populate the lists with data, read from the data file
     try
     {
         StreamReader sr = new(file);
@@ -75,7 +75,18 @@ else
         }
         else if (choice == "2")
         {
-            // Display All Characters
+            // loop thru Lists
+            for (int i = 0; i < Ids.Count; i++)
+            {
+                // display character details
+                Console.WriteLine($"Id: {Ids[i]}");
+                Console.WriteLine($"Name: {Names[i]}");
+                Console.WriteLine($"Description: {Descriptions[i]}");
+                Console.WriteLine($"Species: {Species[i]}");
+                Console.WriteLine($"First Game Appearance: {GameAppearance[i]}");
+                Console.WriteLine($"Year of Appearance: {YearAppearance[i]}");
+                Console.WriteLine();
+            }
         }
     } while (choice == "1" || choice == "2");
 }
