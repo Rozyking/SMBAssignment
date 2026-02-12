@@ -18,9 +18,9 @@ else
     // lists are used since we do not know number of lines of data
     List<UInt64> Ids = [];
     List<string> Names = [];
-    List<string> Descriptions = [];
-    List<string> Species = [];
-    List<string> GameAppearance = [];
+    List<string?> Descriptions = [];
+    List<string?> Species = [];
+    List<string?> GameAppearance = [];
     List<int> YearAppearance = [];
 
     // to populate the lists with data, read from the data file
@@ -74,7 +74,8 @@ else
             // Add Character
             Console.WriteLine("Enter new character name: ");
             string? Name = Console.ReadLine();
-            if (!string.IsNullOrEmpty(Name)){
+            if (!string.IsNullOrEmpty(Name))
+            {
                 // check for duplicate name
                 List<string> LowerCaseNames = Names.ConvertAll(n => n.ToLower());
                 if (LowerCaseNames.Contains(Name.ToLower()))
@@ -85,9 +86,44 @@ else
                 {
                     // generate id - use max value in Ids + 1
                     UInt64 Id = Ids.Max() + 1;
-                    Console.WriteLine($"{Id}, {Name}");
+
+                    // input character description
+                    Console.WriteLine("Enter description: ");
+                    string? Description = Console.ReadLine();
+
+
+                    // input character species
+                    Console.WriteLine("Enter character species: ");
+                    string? Specie = Console.ReadLine();
+
+                    // input character game
+                    Console.WriteLine("Enter character game: ");
+                    string? Game = Console.ReadLine();
+
+                    // input character year
+                    Console.WriteLine("Enter character appearance year: ");
+                    int Year = Convert.ToInt32(Console.ReadLine());
+
+                    // Console.WriteLine($"{Id}, {Name}, {Description}, {Specie}, {Game}, {Year}");
+                    
+                    // create file from data
+                    StreamWriter sw = new(file, true);
+                    sw.WriteLine($"{Id},{Name},{Description},{Specie},{Game},{Year}");
+                    sw.Close();
+                    // add new character details to Lists
+                    Ids.Add(Id);
+                    Names.Add(Name);
+                    Descriptions.Add(Description);
+                    Species.Add(Specie);
+                    GameAppearance.Add(Game);
+                    YearAppearance.Add(Year);
+
+                    // log transaction
+                    logger.Info($"Character id {Id} added");
                 }
-            } else {
+            }
+            else
+            {
                 logger.Error("You must enter a name");
             }
 
