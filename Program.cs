@@ -75,9 +75,18 @@ else
             Console.WriteLine("Enter new character name: ");
             string? Name = Console.ReadLine();
             if (!string.IsNullOrEmpty(Name)){
-                // generate id - use max value in Ids + 1
-                UInt64 Id = Ids.Max() + 1;
-                // Console.WriteLine($"{Id}, {Name}");
+                // check for duplicate name
+                List<string> LowerCaseNames = Names.ConvertAll(n => n.ToLower());
+                if (LowerCaseNames.Contains(Name.ToLower()))
+                {
+                    logger.Info($"Duplicate name {Name}");
+                }
+                else
+                {
+                    // generate id - use max value in Ids + 1
+                    UInt64 Id = Ids.Max() + 1;
+                    Console.WriteLine($"{Id}, {Name}");
+                }
             } else {
                 logger.Error("You must enter a name");
             }
